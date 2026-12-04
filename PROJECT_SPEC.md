@@ -10,7 +10,7 @@
 
 **Why we built it:** Campus and municipal cleaning teams usually clean on fixed schedules, not where litter actually piles up. A detector that runs on ordinary phone or CCTV footage can show *where* and *how much* litter there is, so teams can prioritise. It's also a practical exercise in fine-tuning a modern object detector on a small, difficult, real-world dataset.
 
-**Team:** Monish R, Kanakesh Kapaganti
+**Team:** Kanakesh Kapaganti
 **Time budget:** about 4–5 hours of hands-on work (plus GPU training time on Colab)
 
 ### Goals
