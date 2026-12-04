@@ -1,0 +1,7 @@
+class_idx,class,train,val,test,total
+0,plastic,1514,403,336,2253
+1,paper,353,59,85,497
+2,metal,391,92,67,550
+3,glass,216,15,23,254
+4,other,741,254,235,1230
+,all,3215,823,746,4784

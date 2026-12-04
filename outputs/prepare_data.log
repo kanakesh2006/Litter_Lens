@@ -1,0 +1,19 @@
+INFO Loaded data\raw\TACO\data\annotations.json: 1500 images, 4784 annotations, 60 categories (ids 0..59)
+INFO Wrote outputs\taco_categories.txt
+INFO Built class map -> configs\class_map.yaml
+INFO Fallback categories: 0
+INFO Categories per class: {'plastic': 26, 'paper': 15, 'metal': 9, 'glass': 4, 'other': 6}
+INFO Images missing on disk (failed downloads): 0
+INFO Images with EXIF rotation: 161; size mismatches vs json: 0
+INFO Boxes: ok=4777 clipped=7 skipped_tiny=0 skipped_invalid=0
+INFO Split train: 1050 images,  3215 boxes
+INFO Split val  :  225 images,   823 boxes
+INFO Split test :  225 images,   746 boxes
+INFO Wrote data\yolo\data.yaml
+INFO Class distribution (train/val/test):
+INFO   plastic   1514   403   336
+INFO   paper      353    59    85
+INFO   metal      391    92    67
+INFO   glass      216    15    23
+INFO   other      741   254   235
+INFO Wrote outputs\class_distribution.csv
