@@ -1,18 +1,21 @@
-# Data and local training runs
+# Dataset (4.5 GB raw + 4.7 GB zip; rebuilt by src/prepare_data.py)
 data/
-/runs/
 
-# Model weights: models/*.pt ARE committed (small, ~5-6 MB each) so a fresh clone
-# can run the app. Ultralytics downloads base weights into the working dir:
+# Local Ultralytics runs: only the test-split evaluation (runs/eval/) is kept
+/runs/*
+!/runs/eval/
+
+# Pretrained COCO base weights that Ultralytics downloads into the repo root.
+# Our trained weights live in models/ and ARE committed.
 /yolo*.pt
-
-# Colab results: keep plots/logs, skip duplicates
-#   export/ is a byte-identical copy of runs/ ; runs/*/weights duplicate models/*.pt
-notebooks/results/export/
-notebooks/results/**/weights/
 
 # Large outputs
 outputs/*.mp4
+
+# Local tooling / editor config (not part of the project)
+.claude/
+.vscode/
+.idea/
 
 # Python
 __pycache__/

@@ -170,6 +170,35 @@ def flat_name(file_name: str) -> str:
     return file_name.replace("\\", "/").replace("/", "_")
 
 
+# ---------------------------------------------------------------- report chart
+def plot_class_distribution(dist_csv: Path, out_png: Path) -> None:
+    """Single-series horizontal bars: total instances per class (split counts in the label)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    with dist_csv.open(encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["class"] != "all"]
+    labels = [f"{r['class']}  ({r['train']} / {r['val']} / {r['test']})" for r in rows][::-1]
+    totals = [int(r["total"]) for r in rows][::-1]
+    fig, ax = plt.subplots(figsize=(7, 3.2), dpi=150)
+    ax.barh(labels, totals, height=0.55, color="#257de0")
+    for y, v in enumerate(totals):
+        ax.text(v + max(totals) * 0.01, y, f"{v:,}", va="center", fontsize=9, color="#191919")
+    ax.set_xlim(0, max(totals) * 1.15)
+    ax.set_xlabel("Box instances (label shows train / val / test)", color="#666666")
+    ax.set_title("TACO instances per LitterLens class", loc="left", fontsize=11, color="#191919")
+    ax.grid(axis="x", color="#e6e6e6", linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color("#bbbbbb")
+    ax.tick_params(colors="#444444", length=0)
+    fig.tight_layout()
+    fig.savefig(out_png)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- main
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Convert TACO COCO annotations to a 5-class YOLO dataset.")
@@ -316,6 +345,8 @@ def main() -> None:
     for i, n in enumerate(CLASS_NAMES):
         log.info("  %-8s %5d %5d %5d", n, *(dist[s][i] for s in SPLITS))
     log.info("Wrote %s", dist_csv)
+    plot_class_distribution(dist_csv, args.outputs / "class_distribution.png")
+    log.info("Wrote %s", args.outputs / "class_distribution.png")
 
 
 if __name__ == "__main__":
