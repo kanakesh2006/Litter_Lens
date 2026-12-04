@@ -1,0 +1,18 @@
+# Data and training runs
+data/
+runs/
+
+# Model weights (keep the folder)
+models/*.pt
+
+# Large outputs
+outputs/*.mp4
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Ultralytics downloads base weights into the working dir
+/yolo*.pt
