@@ -1,0 +1,14 @@
+# Cleanliness score settings (used by src/scoring.py via infer_video.py and app.py).
+#   raw   = min(max_raw, total_count * count_weight + density * density_weight)
+#   score = 100 - raw            (100 = spotless)
+#   label = Clean if score >= clean_min, Moderate if score >= moderate_min, else Dirty
+# This is a heuristic, not calibrated against human ratings. Edit freely.
+count_weight: 8
+density_weight: 400
+max_raw: 100
+clean_min: 75
+moderate_min: 40
+# Detections below this confidence are ignored for counting and scoring.
+conf_thresh: 0.35
+# Moving-average window (frames) for video, so the label does not flicker.
+smooth_window: 15
