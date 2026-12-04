@@ -1,0 +1,7 @@
+kind,image,gt_boxes,pred_boxes,TP,FP,FN,F1
+good,batch_4_000066.JPG,5,4,4,0,1,0.889
+good,batch_8_000066.jpg,4,3,3,0,1,0.857
+good,batch_12_000092.jpg,3,2,2,0,1,0.8
+fail,batch_2_000048.JPG,37,1,0,1,37,0.0
+fail,batch_10_000034.jpg,21,1,0,1,21,0.0
+fail,batch_3_IMG_5003.JPG,18,0,0,0,18,0.0
