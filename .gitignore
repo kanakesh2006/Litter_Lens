@@ -1,9 +1,15 @@
-# Data and training runs
+# Data and local training runs
 data/
-runs/
+/runs/
 
-# Model weights (keep the folder)
-models/*.pt
+# Model weights: models/*.pt ARE committed (small, ~5-6 MB each) so a fresh clone
+# can run the app. Ultralytics downloads base weights into the working dir:
+/yolo*.pt
+
+# Colab results: keep plots/logs, skip duplicates
+#   export/ is a byte-identical copy of runs/ ; runs/*/weights duplicate models/*.pt
+notebooks/results/export/
+notebooks/results/**/weights/
 
 # Large outputs
 outputs/*.mp4
@@ -13,6 +19,3 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
-
-# Ultralytics downloads base weights into the working dir
-/yolo*.pt
