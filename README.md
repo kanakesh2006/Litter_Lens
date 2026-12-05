@@ -19,7 +19,7 @@
 
 ## Contents
 
-- [Highlights](#highlights)
+- [Highlights](#highlights) · [Quick start](#quick-start)
 - [Problem and motivation](#problem-and-motivation)
 - [Dataset](#dataset)
 - [Approach](#approach)
@@ -44,6 +44,16 @@
 - **Tested scoring logic:** pure, typed functions with 18 unit tests, and thresholds editable in YAML.
 
 All seven phases of [PROJECT_SPEC.md](PROJECT_SPEC.md) are complete.
+
+### Quick start
+
+The trained weights are in the repo, so no dataset or GPU is needed to try it:
+
+```bash
+git clone https://github.com/kanakesh2006/Litter_Lens.git && cd Litter_Lens
+pip install -r requirements.txt        # ideally inside a virtual environment
+streamlit run src/app.py               # then upload a street photo or a short clip
+```
 
 ---
 
