@@ -9,9 +9,6 @@ data/
 # Our trained weights live in models/ and ARE committed.
 /yolo*.pt
 
-# Large outputs
-outputs/*.mp4
-
 # Local tooling / editor config (not part of the project)
 .claude/
 .vscode/
